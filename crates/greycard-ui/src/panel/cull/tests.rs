@@ -2147,6 +2147,29 @@ fn a_wheel_or_click_zoom_over_the_stand_in_stays_through_a_crop() {
 /// frame alone: the next frame chosen before the window draws,
 /// whose own develop then fails, shows the held picture fitted,
 /// not at the last frame's place.
+/// A drag pans as a touchpad does: at fit the picture stays put, and
+/// zoomed in it stops at the frame's edge.
+#[test]
+fn a_drag_holds_the_picture_to_its_frame() {
+    let (app, state, _worker) = developed_window(4, None);
+    stand_in_for(&app, &state, 1, (3000, 2000), None);
+    let fitted = view_of(&state);
+    app.invoke_pan(300.0, -200.0);
+    assert_eq!(view_of(&state), fitted, "at fit, nothing moves");
+    press(&app, "z");
+    let (zoom, start) = view_of(&state);
+    app.invoke_pan(-30.0, 0.0);
+    assert!(view_of(&state).1.0 > start.0, "zoomed in, a drag moves it");
+    app.invoke_pan(-1.0e6, -1.0e6);
+    let (_, (cx, cy)) = view_of(&state);
+    let size = state.borrow().develop.image_size;
+    assert!(
+        cx < size.0 as f32 && cy < size.1 as f32,
+        "held to the frame: {cx}, {cy}"
+    );
+    assert_eq!(view_of(&state).0, zoom);
+}
+
 #[test]
 fn a_frame_chosen_before_the_draw_takes_no_zoom_from_the_last() {
     let (app, state, _worker) = developed_window(4, None);

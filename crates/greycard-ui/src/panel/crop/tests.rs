@@ -223,6 +223,13 @@ fn a_middle_drag_pans_under_the_crop() {
     let middle = PointerEventButton::Middle;
     let center = || state.borrow().develop.center;
     for f in [(0.5, 0.5), (0.05, 0.05)] {
+        // A pan holds the picture to its frame: zoomed in past the
+        // view, there is room to move it.
+        {
+            let mut st = state.borrow_mut();
+            st.develop.zoom = 3.0;
+            st.develop.center = (SW / 2.0, SH / 2.0);
+        }
         let (x, y) = at(&app, base, f);
         let before = center();
         crate::testing::drag_with(&app, middle, &[(x, y), (x + 10.0, y), (x + 40.0, y + 20.0)]);

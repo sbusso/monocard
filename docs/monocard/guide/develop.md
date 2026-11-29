@@ -92,7 +92,9 @@ The filters are first versions, not measured filters. With a film in [FILM](#fil
 
 ### Curve
 
-**Preset** sets the curve to **Linear**, **Soft S**, **Strong S**, **Lifted**, or **Faded**. Click the curve to add a point, up to 16. Drag a point to move it. Double-click a point to remove it. The two end points stay.
+**Preset** sets the curve to **Original**, **Linear**, **Soft S**, **Strong S**, **Lifted**, or **Faded**. **Original** puts back the curve of the look: on a raw that started from the [camera's mode](looks.md#start-from-the-cameras-mode), the curve of that mode. With no look, it is the straight line. Click the curve to add a point, up to 16. Drag a point to move it. Double-click a point to remove it. The two end points stay.
+
+On a raw that started from the camera's mode, the curve already has points: they are the tone of that mode, fitted from the camera's JPEGs, and not measured from this photo. Where the camera's JPEG is already white, the curve is flat at the top. A dashed line with stripes to its right marks the light past the brightest the sensor recorded: no pixel of the photo is there, so a point in the stripes changes nothing.
 
 ![The curve with four points over the histogram, and the four levels](images/panel-curve.webp "The curve, with Levels open")
 

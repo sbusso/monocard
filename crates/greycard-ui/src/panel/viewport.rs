@@ -2319,55 +2319,40 @@ pub(crate) fn install(app: &App, state: &Rc<Shared>, worker: &Rc<Worker>) {
                 .map_or(true, |st| picture_at(&st, &app, x, y))
         });
     }
-    // Drag to pan.
+    // A drag (the mouse, the middle button, or the hand tool) and a
+    // touchpad's scroll pan alike, held to the frame: the picture
+    // stops at its edge, and where it fits there is nothing to move.
     {
-        let (state, app_weak) = (state.clone(), app.as_weak());
-        app.on_pan(move |dx, dy| {
-            let Some(app) = app_weak.upgrade() else {
-                return;
-            };
-            let mut st = state.borrow_mut();
-            let scale = app.window().scale_factor();
-            let (vw, vh) = (
-                app.get_view_width().max(1) as u32,
-                app.get_view_height().max(1) as u32,
-            );
-            let zoom = effective_zoom(&st, vw, vh);
-            st.develop.center.0 -= dx * scale / zoom;
-            st.develop.center.1 -= dy * scale / zoom;
-            app.window().request_redraw();
-        });
-    }
-    // A touchpad's scroll pans as a drag does, but held to the frame:
-    // a stream of small deltas would otherwise carry the picture off
-    // the view, and where it fits there is nothing to move.
-    {
-        let (state, app_weak) = (state.clone(), app.as_weak());
-        app.on_wheel_pan(move |dx, dy| {
-            let Some(app) = app_weak.upgrade() else {
-                return;
-            };
-            let mut st = state.borrow_mut();
-            let scale = app.window().scale_factor();
-            let (vw, vh) = (
-                app.get_view_width().max(1) as u32,
-                app.get_view_height().max(1) as u32,
-            );
-            let at = effective_zoom(&st, vw, vh);
-            let (cw, ch) = view_cell(&st, vw, vh);
-            let (fw, fh) = (
-                st.develop.image_size.0 as f32,
-                st.develop.image_size.1 as f32,
-            );
-            let center = (
-                zoom::wheel_pan(st.develop.center.0, dx * scale / at, cw as f32 / at, fw),
-                zoom::wheel_pan(st.develop.center.1, dy * scale / at, ch as f32 / at, fh),
-            );
-            if center != st.develop.center {
-                st.develop.center = center;
-                app.window().request_redraw();
+        let pan = {
+            let (state, app_weak) = (state.clone(), app.as_weak());
+            move |dx: f32, dy: f32| {
+                let Some(app) = app_weak.upgrade() else {
+                    return;
+                };
+                let mut st = state.borrow_mut();
+                let scale = app.window().scale_factor();
+                let (vw, vh) = (
+                    app.get_view_width().max(1) as u32,
+                    app.get_view_height().max(1) as u32,
+                );
+                let at = effective_zoom(&st, vw, vh);
+                let (cw, ch) = view_cell(&st, vw, vh);
+                let (fw, fh) = (
+                    st.develop.image_size.0 as f32,
+                    st.develop.image_size.1 as f32,
+                );
+                let center = (
+                    zoom::held_pan(st.develop.center.0, dx * scale / at, cw as f32 / at, fw),
+                    zoom::held_pan(st.develop.center.1, dy * scale / at, ch as f32 / at, fh),
+                );
+                if center != st.develop.center {
+                    st.develop.center = center;
+                    app.window().request_redraw();
+                }
             }
-        });
+        };
+        app.on_pan(pan.clone());
+        app.on_wheel_pan(pan);
     }
     {
         let (state, app_weak) = (state.clone(), app.as_weak());

@@ -34,6 +34,23 @@ pub fn is_user(name: &str) -> bool {
     user && !is_builtin(name)
 }
 
+/// The curve that `e`'s look gives at its strength: the camera mode's on
+/// a frame that started from it. The straight line with no look, or a look
+/// that is not there or names no curve.
+pub fn original_curve(e: &MonoEdit) -> Vec<[f32; 2]> {
+    let all = all();
+    match (all.iter().find(|l| l.name == e.look.name), &e.look.before) {
+        (Some(look), Some(before)) => {
+            // From the curve before the look, so a look that names no
+            // curve gives that one back, not the one in hand.
+            let mut from = e.clone();
+            from.curve.points = before.curve.points.clone();
+            looks::apply(&from, look, e.look.strength).curve.points
+        }
+        _ => MonoEdit::default().curve.points,
+    }
+}
+
 /// Look `name` put on `e` at full strength in place of the one it has;
 /// none for "". False for a look that is not there.
 pub fn pick(e: &mut MonoEdit, name: &str) -> bool {

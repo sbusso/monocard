@@ -200,24 +200,11 @@ macro_rules! zone {
     };
 }
 
-/// The curve's rows on an edit or on a mask.
+/// The curve's rows on an edit or on a mask, after its Preset row.
 macro_rules! curve_rows {
-    ($t:ty, $preset:literal, $curve:literal, $ib:literal, $iw:literal, $ob:literal, $ow:literal, $group:literal, $levels:literal) => {
+    ($t:ty, $preset:expr, $curve:literal, $ib:literal, $iw:literal, $ob:literal, $ow:literal, $group:literal, $levels:literal) => {
         vec![
-            control::<$t>(
-                $preset,
-                "Preset",
-                Kind::Choice {
-                    options: &["Linear", "Soft S", "Strong S", "Lifted", "Faded"],
-                    get: |e| curve::preset_of(&e.curve.points).unwrap_or(usize::MAX),
-                    set: |e, i| {
-                        if let Some((_, p)) = curve::PRESETS.get(i) {
-                            e.curve.points = p.to_vec();
-                        }
-                    },
-                },
-            )
-            .under($group),
+            $preset.under($group),
             control::<$t>(
                 $curve,
                 "Curve",
@@ -411,10 +398,30 @@ pub static PANELS: LazyLock<Vec<Panel>> = LazyLock::new(|| {
         .when(no_film)),
         E(heading("curve-title", "Curve")),
     ];
+    // The edit's presets start with Original: the curve the look gave,
+    // the camera mode's on a frame that started from it.
+    let preset = control::<MonoEdit>(
+        "curve.preset",
+        "Preset",
+        Kind::Choice {
+            options: &[
+                "Original", "Linear", "Soft S", "Strong S", "Lifted", "Faded",
+            ],
+            get: |e| curve::preset_of(&e.curve.points).map_or(usize::MAX, |i| i + 1),
+            set: |e, i| match i {
+                0 => e.curve.points = looks::original_curve(e),
+                i => {
+                    if let Some((_, p)) = curve::PRESETS.get(i - 1) {
+                        e.curve.points = p.to_vec();
+                    }
+                }
+            },
+        },
+    );
     basic.extend(
         curve_rows!(
             MonoEdit,
-            "curve.preset",
+            preset,
             "curve",
             "curve.in-black",
             "curve.in-white",
@@ -1067,9 +1074,22 @@ pub static MASK_ROWS: LazyLock<Vec<Control<MonoLocal>>> = LazyLock::new(|| {
         zone!("mask.zone.8", "0 EV", MonoLocal, zones[8]).under("mask-zones"),
     ]);
     rows.push(fold("mask-curve", "Curve and levels"));
+    let preset = control::<MonoLocal>(
+        "mask.curve.preset",
+        "Preset",
+        Kind::Choice {
+            options: &["Linear", "Soft S", "Strong S", "Lifted", "Faded"],
+            get: |e| curve::preset_of(&e.curve.points).unwrap_or(usize::MAX),
+            set: |e, i| {
+                if let Some((_, p)) = curve::PRESETS.get(i) {
+                    e.curve.points = p.to_vec();
+                }
+            },
+        },
+    );
     rows.extend(curve_rows!(
         MonoLocal,
-        "mask.curve.preset",
+        preset,
         "mask.curve",
         "mask.curve.in-black",
         "mask.curve.in-white",
@@ -1663,6 +1683,10 @@ mod tests {
                             for (i, o) in options.iter().enumerate() {
                                 // A look puts that one on, not the panel.
                                 if c.id == FILTER && *o == "From LUT" {
+                                    continue;
+                                }
+                                // The look's curve; with no look, Linear's.
+                                if c.id == "curve.preset" && *o == "Original" {
                                     continue;
                                 }
                                 assert!(set(c.id, &mut e, &mut s, Value::Choice(o)));

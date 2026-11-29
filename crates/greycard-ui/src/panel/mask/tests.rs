@@ -2755,6 +2755,9 @@ fn shift_on_a_placed_shapes_handle_holds_it() {
 fn a_drag_off_the_body_still_pans() {
     let radial = a_radial(0.1, 0.05);
     let (app, state, _worker, base) = body_setup(radial.clone());
+    // The frame fits, so a pan only takes the picture back to the
+    // middle: start it a little off, the way the drag goes.
+    state.borrow_mut().develop.center = (230.0, 150.0);
     let press = shown_at(&app, &state, base, 0.1, 0.1);
     let was_center = state.borrow().develop.center;
     crate::testing::drag(
@@ -2773,6 +2776,7 @@ fn a_drag_off_the_body_still_pans() {
         to: [0.5, 0.45],
     };
     let (app, state, _worker, base) = body_setup(linear.clone());
+    state.borrow_mut().develop.center = (200.0, 180.0);
     let press = shown_at(&app, &state, base, 0.15, 0.6);
     let was_center = state.borrow().develop.center;
     crate::testing::drag(
@@ -2852,17 +2856,13 @@ fn the_body_is_hit_through_the_crop_and_the_zoom() {
         // The cropped frame, as the next frame would set it.
         st.develop.image_size = (200, 150);
     }
-    // Off the radial on the cropped, zoomed view: it pans.
+    // Off the radial on the cropped, zoomed view: a pan, not the
+    // radial's move. The cropped frame is all in view at this zoom, so
+    // the pan holds it where it is.
     let off = shown_at(&app, &state, base, 0.7, 0.45);
     assert!(!app.invoke_mask_body_at(off.0 - base.x, off.1 - base.y, 0.0));
-    let was_center = state.borrow().develop.center;
     crate::testing::drag(&app, &[off, (off.0 + 10.0, off.1), (off.0 + 40.0, off.1)]);
     assert_eq!(the_shape(&state), radial);
-    assert_ne!(
-        state.borrow().develop.center,
-        was_center,
-        "the picture did not pan"
-    );
     // On it: the radial moves and the picture stays.
     let press = shown_at(&app, &state, base, 0.72, 0.55);
     assert!(app.invoke_mask_body_at(press.0 - base.x, press.1 - base.y, 0.0));

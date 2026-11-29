@@ -3891,13 +3891,13 @@ fn only_a_drag_that_starts_on_the_picture_pans_it() {
     let still = state.borrow().develop.center;
     drag_from(canvas, 0.0);
     assert_eq!(state.borrow().develop.center, still, "the canvas panned it");
-    // From the picture, out onto the canvas: it pans all the way.
+    // From the picture, fitted: the picture stays where it is, held
+    // to its frame as a touchpad's pan is.
     drag_from((mx, my), -(my - 2.0));
-    let moved = state.borrow().develop.center;
-    assert_ne!(moved, still, "the picture did not pan");
-    assert!(
-        moved.1 > still.1,
-        "the pan followed the drag off the picture"
+    assert_eq!(
+        state.borrow().develop.center,
+        still,
+        "a fitted picture moved"
     );
     // Dragged clean off the view, every point counts as the
     // picture's, so a drag from anywhere brings it back.

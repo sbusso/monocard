@@ -29,7 +29,7 @@ This chapter lists the keys of Monocard. To see them in the window, press **?** 
 | **V** | In Cull, compares two or four photos |
 | **Enter** | Opens the photo. From Cull, Develop |
 | **+**, **−** | Size of the tiles in the grid and the lightbox. Zoom in the Loupe |
-| **Space** | Fit or 1:1 |
+| **Space** | Fit or 1:1. Zoomed in, drag the photo to move it. It stops at the photo's edge |
 | **Z** | Fit or 3:1 |
 | **F** | A mat around the photo, at Fit |
 | **Shift+J** | Focus peaking |

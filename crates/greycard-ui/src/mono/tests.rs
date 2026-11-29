@@ -419,6 +419,33 @@ fn the_curve_takes_points() {
     assert!(current(&state).mono.is_none());
 }
 
+/// Original puts back the curve the look gave, after a preset; with
+/// no look, it is the straight line.
+#[test]
+fn the_original_preset_puts_back_the_looks_curve() {
+    let (app, state) = open();
+    let mono = app.global::<Mono>();
+    mono.invoke_look_picked("Hard".into());
+    save(&app, &state);
+    let looks = mono_of(&state).curve.points;
+    assert!(looks.len() > 2, "Hard has a curve: {looks:?}");
+    mono.invoke_picked("curve.preset".into(), "Strong S".into());
+    save(&app, &state);
+    assert_ne!(mono_of(&state).curve.points, looks);
+    mono.invoke_picked("curve.preset".into(), "Original".into());
+    save(&app, &state);
+    assert_eq!(mono_of(&state).curve.points, looks);
+    mono.invoke_look_picked("".into());
+    mono.invoke_picked("curve.preset".into(), "Strong S".into());
+    mono.invoke_picked("curve.preset".into(), "Original".into());
+    save(&app, &state);
+    assert!(
+        current(&state)
+            .mono
+            .is_none_or(|m| m.curve.points == [[0.0, 0.0], [1.0, 1.0]])
+    );
+}
+
 #[test]
 fn a_look_goes_on_moves_with_its_strength_and_comes_off() {
     let (app, state) = open();
