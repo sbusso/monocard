@@ -197,7 +197,9 @@ export global Theme {
     out property <color> accent-dark-muted: Mono.on ? #6f470066 : #174a9666;
     // A chosen row's fill and the keyboard's focus: the blue on the
     // dark themes, darker on Light, where it would not show.
-    out property <color> selection: !Mono.on ? now.selection : light ? #00000026 : #ffffff1f;
+    // Monocard's chosen row: the amber at a quarter, so it stands apart
+    // from a hovered row's grey; the brown on a light theme.
+    out property <color> selection: !Mono.on ? now.selection : light ? #6f470033 : #d8a24a40;
     out property <color> focus-ring: !Mono.on ? now.focus-ring : light ? #6f4700 : #d8a24a99;
     // The accent as words, darker on Light where the blue itself
     // would not read.

@@ -435,14 +435,14 @@ export component ExportSheet inherits Rectangle {
                             spacing: Theme.space-2;
                             // Export sheet: the color profile row
                             color-words := Text { accessible-role: none; text: Mono.only ? Mono.profile-label : @tr("Color"); width: root.label-column; overflow: elide; color: Theme.text; font-size: Theme.font-sm; vertical-alignment: center; }
-                            // The mono build's color spaces are for a toned picture.
-                            space-row := Segmented { name: color-words.text; options: Mono.only ? ["sRGB", "Display P3"] : ["sRGB", "Display P3", "Rec.2020", "Adobe RGB"]; current <=> root.export-space; }
+                            // The mono panels' spaces: two for a toned picture, and the grey one.
+                            space-row := Segmented { name: color-words.text; options: Mono.only ? ["sRGB", "Display P3", "Gray Gamma 2.2"] : ["sRGB", "Display P3", "Rec.2020", "Adobe RGB"]; labels: Mono.only ? ["sRGB", "Display P3", "Grey Gamma 2.2"] : self.options; current <=> root.export-space; }
                         }
-                        // The mono build's grey profiles, for a picture with no tint.
-                        if Mono.on: HorizontalLayout {
+                        // The mono build's grey profile under the stock panels.
+                        if Mono.on && !Mono.only: HorizontalLayout {
                             spacing: Theme.space-2;
                             Rectangle { width: root.label-column; }
-                            Segmented { name: color-words.text; options: ["Gray Gamma 2.2", "Dot Gain 20%"]; labels: ["Grey Gamma 2.2", "Dot Gain 20%"]; current <=> root.export-space; }
+                            Segmented { name: color-words.text; options: ["Gray Gamma 2.2"]; labels: ["Grey Gamma 2.2"]; current <=> root.export-space; }
                         }
                         if Mono.frame: Text {
                             text: Mono.export-hint;

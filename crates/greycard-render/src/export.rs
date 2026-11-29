@@ -134,8 +134,6 @@ pub enum Space {
     /// color takes sRGB in its place.
     #[cfg(feature = "mono")]
     GreyGamma22,
-    #[cfg(feature = "mono")]
-    DotGain20,
 }
 
 impl Space {
@@ -154,8 +152,6 @@ impl Space {
             Space::AdobeRgb => "Adobe RGB",
             #[cfg(feature = "mono")]
             Space::GreyGamma22 => "Gray Gamma 2.2",
-            #[cfg(feature = "mono")]
-            Space::DotGain20 => "Dot Gain 20%",
         }
     }
 
@@ -163,6 +159,11 @@ impl Space {
         #[cfg(feature = "mono")]
         if let Some(grey) = Self::GREY.into_iter().find(|s| s.name() == name) {
             return Some(grey);
+        }
+        // Dot Gain 20% was taken out (§748): a setting saved with it is grey.
+        #[cfg(feature = "mono")]
+        if name == "Dot Gain 20%" {
+            return Some(Space::GreyGamma22);
         }
         Self::ALL.into_iter().find(|s| s.name() == name)
     }
@@ -174,7 +175,7 @@ impl Space {
             Space::Rec2020 => RgbSpace::REC2020,
             Space::AdobeRgb => RgbSpace::ADOBE_RGB,
             #[cfg(feature = "mono")]
-            Space::GreyGamma22 | Space::DotGain20 => RgbSpace::SRGB,
+            Space::GreyGamma22 => RgbSpace::SRGB,
         }
     }
 

@@ -584,14 +584,9 @@ pub(crate) fn jpeg_xl_16(pixels: &[u16], w: u32, h: u32, grey: bool) -> Result<V
     Ok(out)
 }
 
-/// Dot gain's parabola: the printed dot of an ink dot `a`, 20 % at half.
-fn dot_gain(a: f32) -> f32 {
-    a + 0.8 * a * (1.0 - a)
-}
-
 impl Space {
     /// The grey profiles an untoned monochrome file is written in.
-    pub const GREY: [Space; 2] = [Space::GreyGamma22, Space::DotGain20];
+    pub const GREY: [Space; 1] = [Space::GreyGamma22];
 
     pub fn is_grey(self) -> bool {
         Self::GREY.contains(&self)
@@ -613,26 +608,19 @@ impl Space {
 
     /// Linear light in a grey space's own encoding.
     pub fn grey_encode(self, v: f32) -> f32 {
-        let v = v.clamp(0.0, 1.0);
-        match self {
-            // 1 - v = 1.8 a - 0.8 a^2, solved for the ink dot.
-            Space::DotGain20 => 1.0 - (1.8 - (3.24 - 3.2 * (1.0 - v)).max(0.0).sqrt()) / 1.6,
-            _ => v.powf(1.0 / 2.2),
-        }
+        v.clamp(0.0, 1.0).powf(1.0 / 2.2)
     }
 
     /// The ICC profile of a grey file: version 2, for the readers that
     /// take no other.
     pub fn grey_icc(self) -> Result<Vec<u8>> {
         use std::sync::OnceLock;
-        static BUILT: [OnceLock<Vec<u8>>; 2] = [const { OnceLock::new() }; 2];
-        let space = self.for_grey();
-        let slot = &BUILT[usize::from(space == Space::DotGain20)];
-        if let Some(bytes) = slot.get() {
+        static BUILT: OnceLock<Vec<u8>> = OnceLock::new();
+        if let Some(bytes) = BUILT.get() {
             return Ok(bytes.clone());
         }
-        let bytes = space.build_grey_icc()?;
-        Ok(slot.get_or_init(|| bytes).clone())
+        let bytes = self.for_grey().build_grey_icc()?;
+        Ok(BUILT.get_or_init(|| bytes).clone())
     }
 
     fn build_grey_icc(self) -> Result<Vec<u8>> {
@@ -640,28 +628,11 @@ impl Space {
             CIEXYZ, ColorSpaceSignature, Locale, MLU, Profile, ProfileClassSignature, Tag,
             TagSignature, ToneCurve,
         };
-        let (curve, class) = match self {
-            Space::DotGain20 => {
-                let table: Vec<u16> = (0..1024)
-                    .map(|i| {
-                        let light = 1.0 - dot_gain(1.0 - i as f32 / 1023.0);
-                        (light * 65535.0).round() as u16
-                    })
-                    .collect();
-                (
-                    ToneCurve::new_tabulated(&table),
-                    ProfileClassSignature::OutputClass,
-                )
-            }
-            _ => (
-                ToneCurve::new_parametric(1, &[2.2])
-                    .map_err(|e| anyhow::anyhow!("the grey curve: {e}"))?,
-                ProfileClassSignature::DisplayClass,
-            ),
-        };
+        let curve = ToneCurve::new_parametric(1, &[2.2])
+            .map_err(|e| anyhow::anyhow!("the grey curve: {e}"))?;
         let mut profile = Profile::new_placeholder();
         profile.set_version(2.1);
-        profile.set_device_class(class);
+        profile.set_device_class(ProfileClassSignature::DisplayClass);
         profile.set_color_space(ColorSpaceSignature::GrayData);
         profile.set_pcs(ColorSpaceSignature::XYZData);
         let text = |s: &str| {
@@ -669,7 +640,10 @@ impl Space {
             mlu.set_text_ascii(s, Locale::none());
             mlu
         };
-        let (name, free) = (text(self.name()), text("No copyright, use freely"));
+        // The name is Adobe's and Apple's, and the bytes are made here:
+        // the profile says "compatible", as the Adobe RGB one does.
+        let named = format!("{} (compatible)", self.name());
+        let (name, free) = (text(&named), text("No copyright, use freely"));
         let d50 = CIEXYZ {
             X: 0.9642,
             Y: 1.0,
@@ -825,6 +799,19 @@ mod tests {
                 assert!((y - light).abs() < 0.004, "{space:?} {light}: {y}");
             }
         }
+    }
+
+    /// The profile's name says "compatible", and a saved Dot Gain 20%
+    /// reads as the grey space that is left.
+    #[test]
+    fn the_grey_profile_is_named_compatible() {
+        let icc = Space::GreyGamma22.grey_icc().unwrap();
+        let profile = lcms2::Profile::new_icc(&icc).unwrap();
+        let name = profile
+            .info(lcms2::InfoType::Description, lcms2::Locale::none())
+            .unwrap();
+        assert_eq!(name, "Gray Gamma 2.2 (compatible)");
+        assert_eq!(Space::from_name("Dot Gain 20%"), Some(Space::GreyGamma22));
     }
 
     /// A fitted picture is the full one made smaller: the guide, the bands

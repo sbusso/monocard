@@ -8,7 +8,6 @@
 "Monocard"
 # The mono build's export profiles.
 "Grey Gamma 2.2"
-"Dot Gain 20%"
 # Glyphs and punctuation.
 " "
 " %"

@@ -706,9 +706,11 @@ pub(crate) fn draw_curve(app: &App, bins: Option<&[u32]>) -> slint::Image {
         // edge, shows its whole handle; the press reaches it all the
         // same (`curve::HIT`).
         let selected = selected_point(app);
+        let accent = app.global::<crate::Theme>().get_accent();
+        let accent = [accent.red(), accent.green(), accent.blue()];
         for (i, p) in points.iter().enumerate() {
             let (radius, ring_width, ring) = if selected == Some(i) {
-                (5.0 * u, (2.5 * u).max(2.5), [0x6e, 0xa8, 0xff])
+                (5.0 * u, (2.5 * u).max(2.5), accent)
             } else {
                 (4.0 * u, u.max(1.0), [0x14, 0x14, 0x14])
             };
@@ -1890,6 +1892,8 @@ mod tests {
         app.set_curve_channel("RGB".into());
         set_curve_points(&app, Channel::Rgb, &[[0.0, 0.0], [0.5, 0.5], [1.0, 1.0]]);
         select_point(&app, Some(1));
+        // The stock accent first: a mono build's window starts with it off.
+        app.global::<crate::Mono>().set_on(false);
         let picture = draw_curve(&app, None).to_rgba8().unwrap();
         let (n, scale) = curve_raster(&app);
         let at = |x: usize, y_up: usize| {
@@ -1917,6 +1921,20 @@ mod tests {
             .count();
         assert_eq!(at(c, c), [0xff; 3], "the selected point's middle");
         assert!(accent >= 2, "{accent} pixels of the accent ring");
+        // Under Monocard's amber accent, the ring is amber.
+        app.global::<crate::Mono>().set_on(true);
+        let picture = draw_curve(&app, None).to_rgba8().unwrap();
+        let at = |x: usize, y_up: usize| {
+            let p = picture.as_slice()[(n - 1 - y_up) * n + x];
+            [p.r, p.g, p.b]
+        };
+        let amber = (0..(8.0 * scale) as usize)
+            .filter(|&dx| {
+                let [r, _, b] = at(c + dx, c);
+                r >= 0xc0 && b <= 0x60
+            })
+            .count();
+        assert!(amber >= 2, "{amber} pixels of the amber ring");
     }
 
     /// The editor's histogram is taken only while the CURVES section

@@ -372,7 +372,7 @@ fn space_rgb(space: Space) -> RgbSpace {
         Space::Rec2020 => RgbSpace::REC2020,
         Space::AdobeRgb => RgbSpace::ADOBE_RGB,
         #[cfg(feature = "mono")]
-        Space::GreyGamma22 | Space::DotGain20 => RgbSpace::SRGB,
+        Space::GreyGamma22 => RgbSpace::SRGB,
     }
 }
 

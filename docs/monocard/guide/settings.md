@@ -48,7 +48,7 @@ The Settings sheet has seven pages. Click **Settings...** at the bottom of the l
 | CROP, **Aspect** | The aspect of a new crop: **Original**, **Last used**, or **Free** |
 | RETOUCH, **Fill** | **Patch**, **Fast**, or **Best**. See [Fill](crop-and-retouch.md#fill) |
 | EXPORT, **Format** | **JPEG**, **PNG**, **TIFF 16-bit**, or **WebP** |
-| EXPORT, **Profile** | **sRGB**, **Display P3**, **Grey Gamma 2.2**, or **Dot Gain 20%** |
+| EXPORT, **Profile** | **sRGB**, **Display P3**, or **Grey Gamma 2.2** |
 | **Edit in** | The programs for [Edit in](export.md#edit-in-another-app). **Add...** adds one |
 | **Author**, **Copyright** | Text to write in exported files |
 

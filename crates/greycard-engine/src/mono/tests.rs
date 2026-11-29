@@ -843,12 +843,6 @@ fn exports_read_back_grey_and_toned() {
             "a.tif",
             ColorType::L16,
         ),
-        (
-            &grey,
-            of(Format::Tiff, Space::DotGain20),
-            "b.tif",
-            ColorType::L16,
-        ),
         // A color space asked of a grey picture is its grey space.
         (&grey, of(Format::Jpeg, Space::Srgb), "b.jpg", ColorType::L8),
         (

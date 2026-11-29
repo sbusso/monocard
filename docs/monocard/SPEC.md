@@ -92,7 +92,7 @@ Module order.
 10. Apply global tone, meaning black point, white point, midtones and curve.
 11. Run the display transform, a mono sigmoid or AgX-style roll-off to display-referred.
 12. Apply the look stage of grain, vignette and solarize, then toning, the only step that can output RGB.
-13. Output with a Grey Gamma 2.2 or Dot Gain 20% ICC for untoned files, or sRGB or Display P3 for toned ones.
+13. Output with a Grey Gamma 2.2 ICC for untoned files, or sRGB or Display P3 for toned ones.
 
 New crates.
 

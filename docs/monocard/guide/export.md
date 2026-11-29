@@ -14,10 +14,10 @@ After an export from the sheet, **Ctrl+E** exports again with the same choices, 
 
 | The photo | The file | The profile |
 | --- | --- | --- |
-| Not toned | One grey channel | **Grey Gamma 2.2** or **Dot Gain 20%**. With another choice, Grey Gamma 2.2 |
+| Not toned | One grey channel | **Grey Gamma 2.2**, whatever you choose |
 | Toned | RGB | **sRGB** or **Display P3**. With another choice, sRGB |
 
-A photo is toned when an amount in [Toning](develop.md#toning) is over 0, when it is a lith or cyanotype print, or when it is printed on a warm-tone paper in [FILM](develop.md#film). The line under **Profile** says which file you get. Use Grey Gamma 2.2 for screens, and Dot Gain 20% when a printer asks for it.
+A photo is toned when an amount in [Toning](develop.md#toning) is over 0, when it is a lith or cyanotype print, or when it is printed on a warm-tone paper in [FILM](develop.md#film). The line under **Profile** says which file you get.
 
 ## The rows of the sheet
 
@@ -28,7 +28,7 @@ A photo is toned when an amount in [Toning](develop.md#toning) is over 0, when i
 | **Quality** | 50 to 100 | 92 | For JPEG, JPEG XL, and Ultra HDR |
 | **Long edge** | **Full**, **4096**, **2048**, **1024**, **Custom** | Full | The longer side in pixels. A photo is never made larger |
 | **Sharpen** | **Off**, **Low**, **Standard**, **High** | Standard | Sharpens after the picture is made smaller. At the full size it does nothing |
-| **Profile** | **sRGB**, **Display P3**, **Grey Gamma 2.2**, **Dot Gain 20%** | sRGB | See [Grey or color](#grey-or-color) |
+| **Profile** | **sRGB**, **Display P3**, **Grey Gamma 2.2** | sRGB | See [Grey or color](#grey-or-color) |
 | **Embed profile** | On, off | On | Writes the profile in the file |
 | **Metadata** | **All**, **No edit**, **None** | All | The camera's data and the edit, the camera's data, or nothing |
 | **Subfolder** | A name | Empty | A folder beside each original. It wins over **Folder** |

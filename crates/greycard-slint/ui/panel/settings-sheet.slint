@@ -1133,8 +1133,8 @@ export component SettingsSheet inherits Rectangle {
                                 color-words := Text { accessible-role: none; text: Mono.only ? Mono.profile-label : @tr("Color"); width: 68px; color: Theme.text; font-size: Theme.font-sm; vertical-alignment: center; }
                                 space-row := Segmented {
                                     name: color-words.text;
-                                    options: Mono.only ? ["sRGB", "Display P3", "Gray Gamma 2.2", "Dot Gain 20%"] : ["sRGB", "Display P3", "Rec.2020", "Adobe RGB"];
-                                    labels: Mono.only ? ["sRGB", "Display P3", "Grey Gamma 2.2", "Dot Gain 20%"] : self.options;
+                                    options: Mono.only ? ["sRGB", "Display P3", "Gray Gamma 2.2"] : ["sRGB", "Display P3", "Rec.2020", "Adobe RGB"];
+                                    labels: Mono.only ? ["sRGB", "Display P3", "Grey Gamma 2.2"] : self.options;
                                     current <=> root.export-space;
                                 }
                             }

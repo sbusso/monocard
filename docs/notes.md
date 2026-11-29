@@ -759,3 +759,4 @@ in its section; the roadmap and the changelog only point at it.
 - [§745. Stand development keeps the negative's contrast](notes/745-stand-development.md) (2026-11-28)
 - [§746. A crop mode's DNG opens at the camera's crop](notes/746-a-crop-mode-dng-opens-at-the-cameras-crop.md) (2026-11-28)
 - [§747. The crop modes in the Aspect list](notes/747-the-crop-modes-in-the-aspect-list.md) (2026-11-28)
+- [§748. Dot Gain 20% out, and the grey profile's name](notes/748-dot-gain-out-and-the-grey-profiles-name.md) (2026-11-29)
