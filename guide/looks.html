@@ -79,7 +79,7 @@
 <h1 id="looks">Looks</h1>
 <p>A look sets several controls of the <a href="develop.html">Develop</a> tab at once. This chapter covers the bundled looks, your own looks, the picture modes of a Ricoh GR, and recipes.</p>
 <h2 id="put-a-look-on">Put a look on</h2>
-<p>Click a tile in the <strong>LOOK</strong> panel. Each tile shows the open photo under that look. A look replaces the one before it. <strong>None</strong> takes it off and puts its controls back.</p>
+<p>Click a tile in the <strong>LOOK</strong> panel. Each tile shows the open photo under that look. The tiles are in three groups: <strong>Camera modes</strong>, when a raw of a camera with fitted modes is open, <strong>Looks</strong>, which come with Monocard, and <strong>My looks</strong>, which you saved or imported. A look replaces the one before it. <strong>None</strong> takes it off and puts its controls back.</p>
 <p><strong>Strength</strong> fades the look, from 0 to 100%. The controls hold the values of the look, so you can change any of them afterward.</p>
 <div class="table" tabindex="0"><table>
 <thead>
@@ -125,10 +125,10 @@
 </table></div>
 <figure><a href="images/looks.webp"><img src="images/looks.webp" alt="One photo under the ten looks" width="724" height="1216" loading="lazy" decoding="async"></a><figcaption>The ten looks on one photo</figcaption></figure>
 <p>Solar 1 to 3 are not matched to the camera's Solarized modes. Selenium and Warm Fibre tone the photo, so it <a href="export.html#grey-or-color">exports in color</a>.</p>
-<h3 id="film-looks-for-color-photos">Film looks for color photos</h3>
-<p>Twelve more looks are black and white film emulations from t3mujinpack by João Almeida (MIT), named with <strong>(t3mujinpack)</strong> after the film: AGFA APX 25 and 100, Fuji Neopan 1600 and Neopan Acros 100, Ilford Delta 100, 400 and 3200, FP4 125, HP5 Plus 400 and XP2, Kodak T-Max 3200 and Tri-X 400.</p>
+<h3 id="film-curves">Film curves</h3>
+<p>Twelve more looks are black and white film emulations from t3mujinpack by João Almeida (MIT). They are not tiles of the LOOK panel. Choose one in <strong>Film curves (t3mujinpack)</strong> in the <a href="develop.html#film">FILM panel</a>. It is the look of the photo then, so it replaces a tile's look, <strong>Strength</strong> fades it, and <strong>None</strong> in the list or in LOOK takes it off. The films are AGFA APX 25 and 100, Fuji Neopan 1600 and Neopan Acros 100, Ilford Delta 100, 400 and 3200, FP4 125, HP5 Plus 400 and XP2, Kodak T-Max 3200 and Tri-X 400.</p>
 <p>Each one sets the curve to the film's tone and the filter to the film's mix of colors to grey. The mix acts on color photos only. On a photo from a monochrome camera only the curve acts. The <strong>Filter</strong> row shows <strong>From LUT</strong>; choose a filter to take the film's mix off.</p>
-<p>These looks are not the films of the <a href="develop.html#film">FILM panel</a>, which model the film's chemistry from its data sheet.</p>
+<p>A film curve is not a film of the <strong>Film</strong> list above it, which models the film's chemistry from its data sheet.</p>
 <h2 id="save-your-own-look">Save your own look</h2>
 <ol>
 <li>Set the controls of the panels. A film and its settings are kept too.</li>
@@ -218,7 +218,7 @@ amount = 0.25
 <p>To see the names of the sections and values, save a look and open its file. A control that shows a percentage is 0 to 1 in the file. A number out of range is set to the nearest end. A file with an unknown name is refused.</p>
 <h2 id="the-cameras-picture-modes">The camera's picture modes</h2>
 <p>A Ricoh GR IV Monochrome writes its picture mode in each file. Ricoh calls it Image Control. The mode changes the JPEG only, and not the DNG.</p>
-<p>Monocard can fit a look of a mode from pairs of a DNG and its JPEG. No such look comes with Monocard. Yours show under <strong>Camera modes</strong> in the LOOK panel when a raw of that camera is open, and not for a JPEG.</p>
+<p>Monocard can fit a look of a mode from pairs of a DNG and its JPEG. No such look comes with Monocard. Yours show under <strong>Camera modes</strong>, the first group of the LOOK panel, when a raw of that camera is open, and not for a JPEG.</p>
 <h3 id="what-is-measured">What is measured</h3>
 <p>These results come from one camera and two photos of the test chart. Standard and Solid also use one scene. The error is the mean, in levels of 255.</p>
 <div class="table" tabindex="0"><table>
@@ -293,12 +293,12 @@ amount = 0.25
 <ol>
 <li>Shoot RAW+JPEG in Standard, or develop one DNG in the camera in each mode. The Solarized modes need a Standard JPEG of the same DNG.</li>
 <li>Copy the DNGs and the JPEGs to a folder. Do not edit them.</li>
-<li>Open <strong>Settings...</strong> and choose <strong>Camera profiles</strong>.</li>
+<li>Click <strong>Camera...</strong> in the left pane and choose the <strong>Modes</strong> tab.</li>
 <li>Under <strong>PHOTOS FOR THE FIT</strong>, click <strong>Add folder...</strong>. Subfolders are not read, and nothing is written in the folder.</li>
 <li>Click <strong>Fit all</strong>. A report says which files were left out, and why.</li>
 </ol>
 <p>The <strong>CAMERA MODES</strong> table shows each mode:</p>
-<figure><a href="images/camera-profiles.webp"><img src="images/camera-profiles.webp" alt="The Camera profiles page with the table of the modes" width="586" height="950" loading="lazy" decoding="async"></a><figcaption>Settings..., Camera profiles</figcaption></figure>
+<figure><a href="images/camera-profiles.webp"><img src="images/camera-profiles.webp" alt="The Modes tab with the table of the modes" width="586" height="950" loading="lazy" decoding="async"></a><figcaption>Camera..., Modes</figcaption></figure>
 <div class="table" tabindex="0"><table>
 <thead>
 <tr>
@@ -458,13 +458,13 @@ amount = 0.25
 <h2 id="measure-the-sensors-noise">Measure the sensor's noise</h2>
 <p>Take flat frames, evenly lit, and dark frames, with the lens cap on, a few at each ISO. Dark frames of one second or longer are for hot pixels.</p>
 <ol>
-<li>In <strong>Settings...</strong>, <strong>Camera profiles</strong>, click <strong>Measure sensor noise...</strong>.</li>
+<li>Click <strong>Camera...</strong>, choose the <strong>Modes</strong> tab, and click <strong>Measure sensor noise...</strong>.</li>
 <li>Choose the folder of the frames.</li>
 </ol>
 <p>A report shows the result. Monocard keeps the profile in the <code>cameras</code> folder beside <code>looks-mono</code>, and uses it from the next develop. No look changes.</p>
 <h2 id="recipes">Recipes</h2>
 <p>A recipe is the picture settings of the Ricoh GR IV Monochrome: a mode of Image Control and its parameters. Monocard keeps recipes to look at, compare, and set on the camera. A recipe does not change a photo or the camera. To develop a raw like a mode, use <a href="#the-cameras-picture-modes">a look</a>.</p>
-<p>To open the book, go to the grid, click <strong>Import...</strong> in the left pane, and choose <strong>Recipes...</strong>.</p>
+<p>To open the book, click <strong>Camera...</strong> in the left pane and choose the <strong>Recipes</strong> tab. The button is there in every view, so you can open the book with a photo open.</p>
 <div class="table" tabindex="0"><table>
 <thead>
 <tr>
