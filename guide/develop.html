@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0f0f0f">
-<meta name="description" content="The Develop tab edits the whole photo. This chapter goes through its panels from top to bottom: LOOK, BASIC, FILM, PRINT, LIGHT, DETAIL, FINISH, and ADVANCED. To edit a part of the photo, see Masks.">
+<meta name="description" content="The Develop tab edits the whole photo. This chapter goes through its panels from top to bottom: LOOK, BASIC, FILM, PRINT, LIGHT, DETAIL, FINISH, and ADVANCED. The View menu has what changes the screen and not the photo. To edit a part of the photo, see Masks.">
 <link rel="canonical" href="https://sbusso.github.io/monocard/guide/develop.html">
 <title>Develop: Monocard user guide</title>
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
@@ -78,14 +78,14 @@
         <li><a href="#detail">DETAIL</a></li>
         <li><a href="#finish">FINISH</a></li>
         <li><a href="#advanced">ADVANCED</a></li>
-        <li><a href="#view">View</a></li>
+        <li><a href="#the-view-menu">The View menu</a></li>
         <li><a href="#crop-and-lens">Crop and lens</a></li>
       </ul>
     </nav>
   </div>
   <main id="main" class="guide-text">
 <h1 id="develop">Develop</h1>
-<p>The <strong>Develop</strong> tab edits the whole photo. This chapter goes through its panels from top to bottom: LOOK, BASIC, FILM, PRINT, LIGHT, DETAIL, FINISH, and ADVANCED. To edit a part of the photo, see <a href="masks.html">Masks</a>.</p>
+<p>The <strong>Develop</strong> tab edits the whole photo. This chapter goes through its panels from top to bottom: LOOK, BASIC, FILM, PRINT, LIGHT, DETAIL, FINISH, and ADVANCED. The <a href="#the-view-menu">View menu</a> has what changes the screen and not the photo. To edit a part of the photo, see <a href="masks.html">Masks</a>.</p>
 <h2 id="work-with-the-panels">Work with the panels</h2>
 <ul>
 <li>Click the title of a panel, or a line with an arrow such as <strong>Levels</strong>, to fold or open it.</li>
@@ -672,7 +672,7 @@
 <figure><a href="images/panel-equalizer.webp"><img src="images/panel-equalizer.webp" alt="The contrast equalizer with its bars" width="350" height="281" loading="lazy" decoding="async"></a><figcaption>The contrast equalizer, with Curve by scale open</figcaption></figure>
 <figure class="wide"><a href="images/equalizer-effect.webp"><img src="images/equalizer-effect.webp" alt="Wet stones with no change, with Fine raised, and with Structure raised" width="1088" height="280" loading="lazy" decoding="async"></a><figcaption>Fine and Structure</figcaption></figure>
 <h2 id="finish">FINISH</h2>
-<p>FINISH has the vignette, the solarize, and the <a href="#view">View</a> fold. Toning is in <a href="#print">PRINT</a>.</p>
+<p>FINISH has the vignette and the solarize. Toning is in <a href="#print">PRINT</a>.</p>
 <h3 id="vignette">Vignette</h3>
 <div class="table" tabindex="0"><table>
 <thead>
@@ -834,49 +834,55 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="view">View</h2>
-<p><strong>View</strong> is a fold at the end of FINISH. Its controls change the view, not the file.</p>
+<h2 id="the-view-menu">The View menu</h2>
+<p>Click <strong>View</strong> at the right of the top bar. The items change the view, not the file. <strong>After</strong>, <strong>Before</strong>, and <strong>Split</strong> are also buttons of the top bar. A check mark shows what is on.</p>
 <div class="table" tabindex="0"><table>
 <thead>
 <tr>
-<th>Control</th>
-<th>Choices</th>
+<th>Item</th>
 <th>What it does</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td><strong>After (B)</strong>, <strong>Before (A)</strong>, <strong>Split (S)</strong></td>
+<td>Your edit, the photo without it, or both with a line between them</td>
+</tr>
+<tr>
 <td><strong>Zone view (Z)</strong></td>
-<td>On, off</td>
 <td>Paints the picture in flat greys, one for each zone</td>
 </tr>
 <tr>
 <td><strong>Zones</strong></td>
-<td>5 to 11</td>
-<td>How many zones. It shows with the zone view on</td>
+<td>How many zones, from 5 to 11</td>
 </tr>
 <tr>
 <td><strong>Clip map (C)</strong></td>
-<td>On, off</td>
 <td>Marks with diagonal stripes what the sensor clipped</td>
 </tr>
 <tr>
-<td><strong>Surround</strong></td>
-<td><strong>18% grey</strong>, <strong>Black</strong>, <strong>White</strong></td>
-<td>Sets the tone around the picture. It is the same setting as <strong>Canvas</strong> in <a href="settings.html#editing">Settings</a></td>
+<td><strong>Clip warnings (J)</strong></td>
+<td>Marks what the file clips, as the squares of the histogram do</td>
 </tr>
 <tr>
-<td><strong>Picture</strong></td>
-<td><strong>After</strong>, <strong>Before</strong>, <strong>Split</strong></td>
-<td>The same as <strong>B</strong>, <strong>A</strong>, and <strong>S</strong></td>
+<td><strong>Focus peaking (Shift+J)</strong></td>
+<td>Marks the sharpest parts</td>
 </tr>
 <tr>
 <td><strong>Paper proof</strong></td>
-<td><strong>Off</strong>, <strong>Matte</strong>, <strong>Baryta</strong>, <strong>Newsprint</strong></td>
-<td>Shows a <a href="export.html#paper-proof">paper proof</a></td>
+<td><strong>Off</strong>, <strong>Matte</strong>, <strong>Baryta</strong>, or <strong>Newsprint</strong>. See <a href="export.html#paper-proof">paper proof</a></td>
+</tr>
+<tr>
+<td><strong>Surround</strong></td>
+<td><strong>18% grey</strong>, <strong>Black</strong>, or <strong>White</strong> around the picture. It is the same setting as <strong>Canvas</strong> in <a href="settings.html#editing">Settings</a></td>
+</tr>
+<tr>
+<td><strong>Cull view</strong>, <strong>camera JPEG</strong>, <strong>developed</strong>, <strong>Move on after a rating, flag or label</strong></td>
+<td>The <a href="culling.html#the-cull-view">cull view</a></td>
 </tr>
 </tbody>
 </table></div>
+<p><strong>Fit</strong>, at the right of the bar under the photo, fits the photo to the view, and its arrow has the other zooms. The arrows beside the zoom step it in and out.</p>
 <figure><a href="images/panel-view.webp"><img src="images/panel-view.webp" alt="The View and proof controls" width="350" height="173" loading="lazy" decoding="async"></a><figcaption>Surround, Picture, and Paper proof</figcaption></figure>
 <h3 id="zone-view">Zone view</h3>
 <p>Eleven zones are zones 0 to X. An export does not have them.</p>

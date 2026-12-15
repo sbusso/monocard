@@ -68,7 +68,8 @@
       <h2 id="on-this-page">On this page</h2>
       <ul>
         <li><a href="#flags-stars-and-labels">Flags, stars, and labels</a></li>
-        <li><a href="#the-cull-tab">The Cull tab</a></li>
+        <li><a href="#the-photo-bar">The photo bar</a></li>
+        <li><a href="#the-cull-view">The cull view</a></li>
         <li><a href="#compare">Compare</a></li>
         <li><a href="#the-lightbox">The lightbox</a></li>
         <li><a href="#move-the-rejects">Move the rejects</a></li>
@@ -110,58 +111,85 @@
 <p>The menu opens with a right-click on a photo. The purple label is in the menu only. Labels keep their colors in Monocard.</p>
 <p>If you select more than one photo, a key or a menu item acts on all of them. <strong>Ctrl+Z</strong> undoes the last change of a mark, and <strong>Ctrl+Shift+Z</strong> does it again.</p>
 <p>Marks are kept in the <code>.mcd</code> file of the photo, with your edit. All <a href="presets-and-history.html#versions">versions</a> of a photo share them. To find photos by their marks, use the <a href="library.html#the-filter-bar">filter bar</a>.</p>
-<h2 id="the-cull-tab">The Cull tab</h2>
-<p>Click <strong>Cull</strong> above the photo, or press <strong>C</strong> in the grid. In the Develop tab with a monochrome photo open, <strong>C</strong> shows the clip map. Click <strong>Cull</strong> there.</p>
-<figure class="wide"><a href="images/cull.webp"><img src="images/cull.webp" alt="The Cull tab with a photo of sheets on a line" width="1280" height="820" loading="lazy" decoding="async"></a><figcaption>The Cull tab</figcaption></figure>
-<p>The panel has these rows under CULLING:</p>
-<figure><a href="images/cull-panel.webp"><img src="images/cull-panel.webp" alt="The CULLING section" width="360" height="332" loading="lazy" decoding="async"></a><figcaption>CULLING, enlarged</figcaption></figure>
+<h2 id="the-photo-bar">The photo bar</h2>
+<p>A bar is under the photo in the Loupe, and under the grid in the Library. From left to right:</p>
 <div class="table" tabindex="0"><table>
 <thead>
 <tr>
-<th>Row</th>
-<th>What it does</th>
+<th>Mark</th>
+<th>What a click does</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>Picture</strong></td>
-<td><strong>Camera JPEG</strong> shows the camera's picture, which opens fast. <strong>Developed</strong> shows your edit</td>
+<td>Flag, cross</td>
+<td>Picks or rejects the photo. A click on the one that is lit clears the flag</td>
 </tr>
 <tr>
-<td><strong>Turn</strong></td>
-<td>Turns the photo: <strong>Left</strong> or <strong>Right</strong></td>
+<td>Five stars</td>
+<td>Sets the stars. A click on the last lit star clears them</td>
 </tr>
 <tr>
-<td><strong>Show</strong></td>
-<td>The filter bar</td>
+<td>Four dots</td>
+<td>Sets the red, yellow, green, or blue label. A click on the lit one clears it</td>
 </tr>
 <tr>
-<td><strong>Compare</strong></td>
-<td>Shows <strong>1</strong>, <strong>2</strong>, or <strong>4</strong> photos. It is available with <strong>Camera JPEG</strong></td>
+<td>Two arrows</td>
+<td>Turns the photo left or right</td>
 </tr>
 <tr>
-<td><strong>Move on after a rating, flag or label</strong></td>
-<td>Goes to the next photo after each mark. It is off at first</td>
+<td>Crop</td>
+<td>Opens the <a href="crop-and-retouch.html">Crop</a> tab. In the Loupe only</td>
 </tr>
 <tr>
-<td><strong>Move N rejects...</strong></td>
-<td>Moves the rejects of the folder</td>
+<td>Picture</td>
+<td>Turns the cull view on or off</td>
 </tr>
 <tr>
-<td><strong>Delete selection...</strong></td>
-<td>Deletes the selected photos</td>
-</tr>
-<tr>
-<td><strong>Delete rejects folder...</strong></td>
-<td>Deletes the photos in the <code>rejects</code> folder</td>
-</tr>
-<tr>
-<td><strong>Develop</strong></td>
-<td>Goes to the Develop tab</td>
+<td>Bin</td>
+<td>A menu: <strong>Move N rejects...</strong>, <strong>Move back</strong>, <strong>Delete selection...</strong>, <strong>Delete rejects folder...</strong>, and the rejects of an archive</td>
 </tr>
 </tbody>
 </table></div>
-<p>METADATA is below CULLING, with the title, the caption, the keywords, and the capture data.</p>
+<p>A click acts on all the selected photos, as the keys do. In the Loupe, the zoom and <strong>Fit</strong> are at the right of the bar.</p>
+<h2 id="the-cull-view">The cull view</h2>
+<p>The cull view shows the camera's JPEG, which opens fast. It is a view, not a tab. To turn it on, click the picture mark in the photo bar, choose <strong>View</strong> &gt; <strong>Cull view</strong>, or press <strong>C</strong> in the grid. In the Develop tab with a monochrome photo open, <strong>C</strong> shows the clip map: use the mark or the menu there. To leave the view, click a tab, or press <strong>Enter</strong>, <strong>D</strong>, or <strong>Esc</strong>.</p>
+<figure class="wide"><a href="images/cull.webp"><img src="images/cull.webp" alt="The cull view with a photo of sheets on a line" width="1280" height="820" loading="lazy" decoding="async"></a><figcaption>The cull view</figcaption></figure>
+<p>The cull view has no panel of its own. Its commands are in these places:</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Camera JPEG</strong> or <strong>Developed</strong> picture</td>
+<td>The <strong>View</strong> menu, in the top bar</td>
+</tr>
+<tr>
+<td>Compare <strong>1</strong>, <strong>2</strong>, or <strong>4</strong> photos</td>
+<td><strong>1 up</strong>, <strong>2 up</strong>, <strong>4 up</strong> in the top bar, or <strong>V</strong></td>
+</tr>
+<tr>
+<td><strong>Move on after a rating, flag or label</strong></td>
+<td>The <strong>View</strong> menu. It is off at first</td>
+</tr>
+<tr>
+<td>Turn, rejects, and delete</td>
+<td>The photo bar</td>
+</tr>
+<tr>
+<td>The filter</td>
+<td>The <strong>Filter</strong> tab of the left pane</td>
+</tr>
+<tr>
+<td>Title and keywords</td>
+<td>The <strong>Metadata</strong> tab of the left pane</td>
+</tr>
+</tbody>
+</table></div>
 <h3 id="look-closer">Look closer</h3>
 <div class="table" tabindex="0"><table>
 <thead>
