@@ -11,7 +11,7 @@ pillow
 # 2.14.0+cpu; PyPI's torch on Linux is the CUDA one, hence the index.
 --extra-index-url https://download.pytorch.org/whl/cpu
 torch==2.14.0+cpu
-transformers==5.17.0
+transformers==5.25.0
 scipy
 # lama_export.py: the fill model's export, with torch above; kornia
 # only because LaMa's modules import it.
